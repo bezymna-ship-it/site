@@ -1,0 +1,2 @@
+Schibsted Grotesk by Schibsted / Bakken & Bæck — SIL Open Font License 1.1 (https://openfontlicense.org).
+Files served from this folder so the site does not depend on Google Fonts.

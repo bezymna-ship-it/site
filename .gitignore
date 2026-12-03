@@ -1,0 +1,6 @@
+masters/
+*.mov
+*.c4d
+*.aep
+*.hip
+.DS_Store
