@@ -132,8 +132,9 @@ const GEN = (()=>{
       c.lineWidth=1; const g=t*.5+v, Rm=R0+4*step; c.globalAlpha=1; c.fillRect(cx+Math.cos(g)*Rm-3,cy+Math.sin(g)*Rm-3,6,6);
       c.globalAlpha=.4; c.beginPath(); c.moveTo(cx,cy); c.lineTo(cx+Math.cos(g)*Rm,cy+Math.sin(g)*Rm); c.stroke();
       c.globalAlpha=.9; c.font=FONT; const az=((g*180/Math.PI)%360+360)%360;
-      c.fillText("AZ "+pad(az)+"."+Math.floor(az*10)%10, cx+R0+n*step+14, cy-6); c.globalAlpha=.5;
-      c.fillText("RNG "+(Rm/s*100).toFixed(1), cx+R0+n*step+14, cy+8); c.fillText("T+"+t.toFixed(2), 14, H-14); },
+      let lx=cx+R0+n*step+14; if (lx+70>W){ lx=14; } const ly = lx===14 ? 22 : cy-6;
+      c.fillText("AZ "+pad(az)+"."+Math.floor(az*10)%10, lx, ly); c.globalAlpha=.5;
+      c.fillText("RNG "+(Rm/s*100).toFixed(1), lx, ly+14); c.fillText("T+"+t.toFixed(2), 14, H-14); },
     macro(c,W,H,t,v){ const cx=W*(v%2?-.15:1.15), cy=H*(v%3?1.25:.5), s=Math.max(W,H);
       for (let r=0;r<7;r++){ const R=s*(.45+r*.08), dir=r%2?1:-1, a0=t*.05*dir*(1+r*.3)+r+v;
         c.globalAlpha = r===2?.9:.3; c.beginPath(); c.arc(cx,cy,R,a0,a0+Math.PI*1.4); c.stroke();
@@ -173,7 +174,7 @@ const GEN = (()=>{
       c.globalAlpha=.7; c.fillText("HDG "+pad((t*6+v*40)%360),W*.08,H*.08+20); },
     montage(c,W,H,t){ const order=["flower","orbit","signal","waves","scan","spectrum","ground","macro","columns"];
       const i=Math.floor(t/1.4)%order.length; M[order[i]].call(M,c,W,H,t,1+(Math.floor(t/1.4/order.length)%3));
-      c.globalAlpha=.7; c.font=FONT; c.fillText(String(i+1).padStart(2,"0")+" / "+String(order.length).padStart(2,"0"),16,H-16); }
+      c.globalAlpha=.7; c.font=FONT; c.textAlign="right"; c.fillText(String(i+1).padStart(2,"0")+" / "+String(order.length).padStart(2,"0"),W-16,22); c.textAlign="left"; }
   };
 
   let list=[], raf=0, io=null; const t0=performance.now();
